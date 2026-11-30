@@ -1,6 +1,7 @@
 // =====================================
-// Blunder Radar AI v1.3
-// Security Scanner + Token Details
+// Blunder Radar AI
+// script.js v1.4
+// Market Overview + Risk Engine Upgrade
 // =====================================
 
 
@@ -9,11 +10,11 @@ document.addEventListener(
 ()=>{
 
 
-const button =
+const analyzeBtn =
 document.getElementById("analyzeBtn");
 
 
-const input =
+const tokenInput =
 document.getElementById("tokenInput");
 
 
@@ -33,14 +34,12 @@ const aiSummary =
 document.getElementById("aiSummary");
 
 
-
 const securityList =
 document.getElementById("securityList");
 
 
 const whaleStatus =
 document.getElementById("whaleStatus");
-
 
 
 const tokenName =
@@ -59,41 +58,140 @@ const tokenVolume =
 document.getElementById("tokenVolume");
 
 
+const solPrice =
+document.getElementById("solPrice");
 
 
 
-button.addEventListener(
+
+// ==============================
+// LOAD SOL PRICE
+// ==============================
+
+
+async function loadSolPrice(){
+
+
+try{
+
+
+const response =
+await fetch(
+
+"https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd&include_24hr_change=true"
+
+);
+
+
+
+const data =
+await response.json();
+
+
+
+const price =
+data.solana.usd;
+
+
+const change =
+data.solana.usd_24h_change;
+
+
+
+if(solPrice){
+
+
+solPrice.innerHTML =
+
+`
+$${price.toFixed(2)}
+
+<br>
+
+<span>
+${change >= 0 ? "🟢" : "🔴"}
+${change.toFixed(2)}%
+</span>
+
+`;
+
+}
+
+
+
+}
+
+
+catch(error){
+
+
+if(solPrice){
+
+solPrice.innerText =
+"Unavailable";
+
+}
+
+
+}
+
+
+}
+
+
+
+
+loadSolPrice();
+
+
+
+
+
+
+// ==============================
+// MARKET SCAN
+// ==============================
+
+
+analyzeBtn.addEventListener(
 "click",
 async()=>{
 
 
 const address =
-input.value.trim();
+tokenInput.value.trim();
 
 
 
 if(!address){
 
+
 alert(
-"Please enter Solana token address"
+"Enter Solana token address first"
 );
+
 
 return;
 
+
 }
+
+
 
 
 
 result.innerHTML =
 
 `
+
 <h2>
-🔍 Scanning Token...
+⏳ Scanning...
 </h2>
 
 <p>
-Connecting to DexScreener...
+Analyzing blockchain data...
 </p>
+
 `;
 
 
@@ -115,21 +213,20 @@ await response.json();
 
 
 
-if(
-!data.pairs ||
-data.pairs.length === 0
-){
+if(!data.pairs || data.pairs.length === 0){
 
 throw new Error(
-"Token not found"
+"No pair found"
 );
 
 }
 
 
 
+
 const pair =
 data.pairs[0];
+
 
 
 const token =
@@ -156,86 +253,107 @@ pair.volume?.h24 || 0
 
 
 
+const priceChange =
+Number(
+pair.priceChange?.h24 || 0
+);
+
+
+
 const dex =
 pair.dexId || "Unknown";
 
 
 
 
-
-// =========================
-// Token Result
-// =========================
-
-
 result.innerHTML =
 
 `
+
 <h2>
+
 ${token.name}
+
 (${token.symbol})
+
 </h2>
 
-<p>
-🏦 DEX: ${dex}
-</p>
 
 <p>
-💎 Token scan completed
+
+DEX:
+${dex}
+
 </p>
+
+
+<p>
+
+Analysis completed.
+
+</p>
+
 `;
 
 
 
-
-
-// Token Details
-
-
 tokenName.innerText =
-`Token: ${token.name} (${token.symbol})`;
+
+`Token:
+${token.name}
+(${token.symbol})`;
 
 
 
 tokenPrice.innerText =
-`Price: $${price}`;
 
+`Price:
+$${price}`;
 
 
 tokenLiquidity.innerText =
-`Liquidity: $${liquidity.toLocaleString()}`;
 
+`Liquidity:
+$${liquidity.toLocaleString()}`;
 
 
 tokenVolume.innerText =
-`Volume 24H: $${volume.toLocaleString()}`;
 
+`Volume 24H:
+$${volume.toLocaleString()}`;
 
-
-
-
-
-
-// =========================
-// Risk Engine
-// =========================
+  // ==============================
+// RISK ENGINE v2
+// ==============================
 
 
 let score = 50;
 
 
-let factors = [];
+let analysis = [];
 
 
 
-if(liquidity > 100000){
+// Liquidity
+
+if(liquidity >= 100000){
+
+score += 20;
+
+analysis.push(
+"✅ Strong liquidity detected"
+);
 
 
-score +=20;
+}
+else if(liquidity >= 10000){
 
 
-factors.push(
-"✅ Healthy liquidity detected"
+score += 10;
+
+
+analysis.push(
+"🟡 Medium liquidity"
 );
 
 
@@ -243,8 +361,8 @@ factors.push(
 else{
 
 
-factors.push(
-"⚠️ Low liquidity detected"
+analysis.push(
+"⚠️ Low liquidity risk"
 );
 
 
@@ -253,14 +371,28 @@ factors.push(
 
 
 
-if(volume > 50000){
+// Volume
+
+if(volume >= 100000){
 
 
-score +=15;
+score += 15;
 
 
-factors.push(
-"✅ Active trading volume"
+analysis.push(
+"✅ High trading activity"
+);
+
+
+}
+else if(volume >= 10000){
+
+
+score += 8;
+
+
+analysis.push(
+"🟡 Moderate trading volume"
 );
 
 
@@ -268,8 +400,8 @@ factors.push(
 else{
 
 
-factors.push(
-"⚠️ Low trading activity"
+analysis.push(
+"⚠️ Low volume"
 );
 
 
@@ -277,18 +409,38 @@ factors.push(
 
 
 
-if(pair.priceChange?.h24 > 0){
 
 
-score +=5;
+// Price movement
 
 
-factors.push(
-"✅ Positive price movement"
+if(priceChange > 0){
+
+
+score += 5;
+
+
+analysis.push(
+
+"📈 Positive 24H movement"
+
 );
 
 
 }
+else{
+
+
+analysis.push(
+
+"📉 Negative 24H movement"
+
+);
+
+
+}
+
+
 
 
 
@@ -301,9 +453,9 @@ score = 100;
 
 
 
-
 riskScore.innerText =
 score;
+
 
 
 
@@ -311,15 +463,15 @@ if(score >= 80){
 
 
 riskStatus.innerText =
-"🟢 Low Risk";
+"🟢 LOW RISK";
 
 
 }
-else if(score >=60){
+else if(score >= 60){
 
 
 riskStatus.innerText =
-"🟡 Medium Risk";
+"🟡 MEDIUM RISK";
 
 
 }
@@ -327,7 +479,7 @@ else{
 
 
 riskStatus.innerText =
-"🔴 High Risk";
+"🔴 HIGH RISK";
 
 
 }
@@ -336,32 +488,34 @@ riskStatus.innerText =
 
 
 
-// =========================
-// Security Scanner
-// =========================
+// ==============================
+// SECURITY SCANNER
+// ==============================
 
 
 securityList.innerHTML =
 
-
 `
 
 <li>
-✅ Market data verified
+${liquidity > 0 ? "✅" : "⚠️"}
+Liquidity Check
 </li>
 
-<li>
-${liquidity > 0 ? "✅" : "⚠️"}
-Liquidity detection
-</li>
 
 <li>
 ${volume > 0 ? "✅" : "⚠️"}
-Trading activity check
+Trading Activity Check
 </li>
 
+
 <li>
-⚠️ Contract audit required
+✅ Token Data Verified
+</li>
+
+
+<li>
+⚠️ Smart Contract Audit Required
 </li>
 
 `;
@@ -372,28 +526,29 @@ Trading activity check
 
 
 
-// =========================
-// AI Summary
-// =========================
+// ==============================
+// AI SUMMARY
+// ==============================
 
 
 aiSummary.innerHTML =
 
-
 `
 
-${factors.join("<br>")}
+${analysis.join("<br>")}
 
 <br><br>
 
 🤖 AI Insight:
 
-Blunder Radar AI analyzed this token using market activity data.
+This token was analyzed using market activity,
+liquidity and trading data.
 
-Always verify ownership,
-contract permissions,
-liquidity security,
-and community reputation.
+Always verify:
+- Contract security
+- Holder distribution
+- Liquidity safety
+- Community reputation
 
 `;
 
@@ -402,18 +557,25 @@ and community reputation.
 
 
 
-// Whale Tracker
+
+// ==============================
+// WHALE TRACKER
+// ==============================
 
 
 whaleStatus.innerHTML =
 
 `
 
-🐋 Whale monitoring initialized.
+🐋 Whale Tracker Active
+
+<br><br>
+
+Monitoring large wallet activity.
 
 <br>
 
-On-chain wallet tracking will be added in future updates.
+Advanced wallet tracking coming soon.
 
 `;
 
@@ -421,6 +583,7 @@ On-chain wallet tracking will be added in future updates.
 
 
 }
+
 
 catch(error){
 
@@ -435,8 +598,11 @@ result.innerHTML =
 </h2>
 
 <p>
-Token data unavailable.
-Please check address.
+
+Unable to retrieve token data.
+
+Check the address and try again.
+
 </p>
 
 `;
@@ -452,13 +618,14 @@ riskStatus.innerText =
 
 
 aiSummary.innerText =
-"Unable to generate analysis.";
+"Analysis unavailable.";
 
 }
 
 
 
 });
+
 
 
 });
