@@ -1,3 +1,12 @@
+/* ===================================
+   Blunder Radar AI
+   Style.css v2.0
+   Modern AI Dashboard UI
+=================================== */
+
+
+/* RESET */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,17 +15,35 @@
 }
 
 
+html {
+    scroll-behavior: smooth;
+}
+
+
 body {
-
-    background:
-    radial-gradient(circle at top, #18245c, #050816 45%);
-
-    color: white;
 
     min-height: 100vh;
 
+    background:
+    radial-gradient(
+        circle at top left,
+        #1e3a8a,
+        transparent 35%
+    ),
+    radial-gradient(
+        circle at bottom right,
+        #581c87,
+        transparent 35%
+    ),
+    #050816;
+
+    color: #ffffff;
+
 }
 
+
+
+/* CONTAINER */
 
 .container {
 
@@ -32,45 +59,60 @@ body {
 
 .header {
 
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 
-    padding:30px 0;
+    padding: 30px 0;
 
 }
 
 
 .logo {
 
-    font-size:24px;
-    font-weight:800;
+    font-size: 26px;
+    font-weight: 900;
 
-    background:linear-gradient(
-    90deg,
-    #00eaff,
-    #a855f7
+    background:
+    linear-gradient(
+        90deg,
+        #22d3ee,
+        #a855f7
     );
 
-    -webkit-background-clip:text;
-    color:transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+}
+
+
+
+nav {
+
+    display: flex;
+    gap: 25px;
 
 }
 
 
 nav a {
 
-    color:#cbd5e1;
-    text-decoration:none;
+    color: #cbd5e1;
 
-    margin-left:20px;
+    text-decoration: none;
+
+    font-weight: 500;
+
+    transition: .3s;
 
 }
 
 
 nav a:hover {
 
-    color:#00eaff;
+    color: #22d3ee;
 
 }
 
@@ -80,30 +122,41 @@ nav a:hover {
 
 /* HERO */
 
-
 .hero {
 
-    text-align:center;
+    text-align: center;
 
-    padding:80px 0;
+    padding: 80px 0 50px;
 
 }
 
 
 .hero h1 {
 
-    font-size:55px;
+    font-size: clamp(
+        38px,
+        6vw,
+        60px
+    );
+
+
+    font-weight: 900;
+
 
     background:
     linear-gradient(
-    90deg,
-    #00eaff,
-    #8b5cf6
+        90deg,
+        #22d3ee,
+        #8b5cf6
     );
 
+
     -webkit-background-clip:text;
+    background-clip:text;
+
 
     color:transparent;
+
 
 }
 
@@ -111,18 +164,23 @@ nav a:hover {
 
 .hero p {
 
-    margin:20px auto;
+    max-width: 700px;
 
-    max-width:650px;
+    margin: 25px auto;
 
     color:#cbd5e1;
 
     font-size:18px;
 
+    line-height:1.7;
+
 }
 
 
 
+
+
+/* SEARCH */
 
 .search-box {
 
@@ -132,70 +190,118 @@ nav a:hover {
 
     justify-content:center;
 
-    gap:10px;
+    gap:15px;
 
 }
 
 
 .search-box input {
 
-    width:400px;
 
-    padding:16px;
+    width:420px;
 
-    border-radius:12px;
+    padding:18px 20px;
 
-    border:1px solid #334155;
 
-    background:#0f172a;
+    border-radius:16px;
+
+
+    border:
+
+    1px solid
+    rgba(255,255,255,.15);
+
+
+    background:
+
+    rgba(15,23,42,.8);
+
 
     color:white;
 
+
+    outline:none;
+
+
+    transition:.3s;
+
+
 }
+
+
+
+.search-box input:focus {
+
+    border-color:#22d3ee;
+
+    box-shadow:
+
+    0 0 20px
+    rgba(34,211,238,.35);
+
+}
+
+
+
 
 
 button {
 
-    padding:16px 30px;
+    padding:
+
+    18px 35px;
+
 
     border:none;
 
-    border-radius:12px;
 
-    background:
-    linear-gradient(
-    90deg,
-    #00eaff,
-    #8b5cf6
-    );
+    border-radius:16px;
 
-    color:white;
-
-    font-weight:bold;
 
     cursor:pointer;
 
+
+    color:white;
+
+
+    font-weight:800;
+
+
+    background:
+
+    linear-gradient(
+        90deg,
+        #06b6d4,
+        #8b5cf6
+    );
+
+
+    transition:.3s;
+
+
+}
+
+
+
+button:hover {
+
+
+    transform:translateY(-3px);
+
+
+    box-shadow:
+
+    0 10px 30px
+    rgba(139,92,246,.45);
+
+
 }
 
 
 
 
 
-/* CARDS */
-
-
-.stats {
-
-    display:grid;
-
-    grid-template-columns:
-    repeat(auto-fit,minmax(250px,1fr));
-
-    gap:20px;
-
-}
-
-
+/* GLASS COMPONENT */
 
 .card,
 .panel,
@@ -203,26 +309,33 @@ button {
 
 
     background:
-    rgba(255,255,255,0.07);
+
+    rgba(255,255,255,.07);
 
 
     backdrop-filter:
-    blur(15px);
+
+    blur(20px);
+
+
+    -webkit-backdrop-filter:
+
+    blur(20px);
 
 
     border:
 
     1px solid
-    rgba(255,255,255,0.1);
+    rgba(255,255,255,.12);
 
 
-    border-radius:20px;
+    border-radius:24px;
 
 
-    padding:25px;
+    padding:30px;
 
 
-    transition:0.3s;
+    transition:.35s;
 
 
 }
@@ -234,38 +347,29 @@ button {
 .feature:hover {
 
 
-    transform:translateY(-8px);
+    transform:
+
+    translateY(-8px);
+
+
+    border-color:
+
+    rgba(34,211,238,.4);
 
 
     box-shadow:
-    0 0 30px
-    rgba(0,234,255,0.25);
+
+    0 20px 50px
+    rgba(0,0,0,.35);
 
 
 }
 
 
 
+/* STATS */
 
-.card h3,
-.panel h2,
-.feature h3 {
-
-    color:#00eaff;
-
-    margin-bottom:15px;
-
-}
-
-
-
-
-
-/* DASHBOARD */
-
-
-.dashboard {
-
+.stats {
 
     margin-top:40px;
 
@@ -274,7 +378,11 @@ button {
 
 
     grid-template-columns:
-    repeat(auto-fit,minmax(300px,1fr));
+
+    repeat(
+        auto-fit,
+        minmax(250px,1fr)
+    );
 
 
     gap:25px;
@@ -283,27 +391,83 @@ button {
 }
 
 
+.card h3 {
+
+    color:#22d3ee;
+
+    margin-bottom:15px;
+
+}
+
+
+.card p {
+
+    color:#e2e8f0;
+
+    font-size:20px;
+
+}
+
+
+
+/* DASHBOARD */
+
+
+.dashboard {
+
+    margin-top:40px;
+
+
+    display:grid;
+
+
+    grid-template-columns:
+
+    repeat(
+        auto-fit,
+        minmax(300px,1fr)
+    );
+
+
+    gap:25px;
+
+
+}
+
+
+.panel h2 {
+
+    color:#22d3ee;
+
+    margin-bottom:20px;
+
+}
+
+/* SCORE */
 
 .score {
 
-    font-size:60px;
+    font-size:64px;
 
-    font-weight:800;
+    font-weight:900;
 
     color:#22c55e;
 
 }
 
 
-.score span {
+.score span:last-child {
 
-    font-size:25px;
+    font-size:26px;
 
-    color:white;
+    color:#cbd5e1;
 
 }
 
 
+
+
+/* LIST */
 
 ul {
 
@@ -314,30 +478,30 @@ ul {
 
 li {
 
-    margin:12px 0;
+    margin:14px 0;
 
     color:#cbd5e1;
 
+    line-height:1.5;
+
 }
-
-
 
 
 
 /* FEATURES */
 
-
 .features {
 
-    padding:80px 0;
+    padding:90px 0;
 
 }
-
 
 
 .features h2 {
 
     text-align:center;
+
+    font-size:36px;
 
     margin-bottom:40px;
 
@@ -347,16 +511,127 @@ li {
 
 .feature-grid {
 
-
     display:grid;
 
-
     grid-template-columns:
-    repeat(auto-fit,minmax(220px,1fr));
+
+    repeat(
+        auto-fit,
+        minmax(220px,1fr)
+    );
+
+    gap:25px;
+
+}
 
 
-    gap:20px;
 
+.feature h3 {
+
+    color:#22d3ee;
+
+    margin-bottom:15px;
+
+}
+
+
+
+.feature p {
+
+    color:#cbd5e1;
+
+    line-height:1.6;
+
+}
+
+
+
+
+
+/* RESULT PANEL */
+
+#result {
+
+    margin-top:40px;
+
+    text-align:left;
+
+    animation:
+
+    fadeIn .5s ease;
+
+}
+
+
+
+#aiSummary {
+
+    color:#cbd5e1;
+
+    line-height:1.7;
+
+}
+
+
+
+/* ANIMATION */
+
+
+@keyframes fadeIn {
+
+
+    from {
+
+        opacity:0;
+
+        transform:translateY(15px);
+
+    }
+
+
+    to {
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+
+}
+
+
+
+
+
+/* SCROLLBAR */
+
+
+::-webkit-scrollbar {
+
+    width:10px;
+
+}
+
+
+::-webkit-scrollbar-track {
+
+    background:#050816;
+
+}
+
+
+::-webkit-scrollbar-thumb {
+
+    background:
+
+    linear-gradient(
+        #22d3ee,
+        #8b5cf6
+    );
+
+
+    border-radius:20px;
 
 }
 
@@ -369,18 +644,29 @@ li {
 
 footer {
 
-
     text-align:center;
 
-
-    padding:40px 0;
+    padding:50px 0;
 
 
     color:#94a3b8;
 
 
+    border-top:
+
+    1px solid
+    rgba(255,255,255,.08);
+
+
 }
 
+
+
+footer p {
+
+    margin:8px;
+
+}
 
 
 
@@ -389,45 +675,102 @@ footer {
 /* MOBILE */
 
 
-@media(max-width:700px){
+@media(max-width:768px){
 
 
-.header {
+    .header {
 
-    flex-direction:column;
+        flex-direction:column;
 
-    gap:20px;
+        gap:25px;
+
+    }
+
+
+
+    nav {
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+
+
+    .hero {
+
+        padding-top:50px;
+
+    }
+
+
+
+    .search-box {
+
+        flex-direction:column;
+
+    }
+
+
+
+    .search-box input {
+
+        width:100%;
+
+    }
+
+
+
+    button {
+
+        width:100%;
+
+    }
+
+
+
+    .card,
+    .panel,
+    .feature {
+
+        padding:22px;
+
+    }
+
+
+
+    .score {
+
+        font-size:50px;
+
+    }
+
 
 }
 
 
-.hero h1 {
-
-    font-size:38px;
-
-}
 
 
 
-.search-box {
-
-    flex-direction:column;
-
-}
+/* SMALL DEVICES */
 
 
-.search-box input {
-
-    width:100%;
-
-}
+@media(max-width:420px){
 
 
-nav a {
+    .logo {
 
-    margin:8px;
+        font-size:22px;
 
-}
+    }
+
+
+    .hero p {
+
+        font-size:16px;
+
+    }
 
 
 }
