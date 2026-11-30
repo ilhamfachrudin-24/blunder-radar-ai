@@ -1,6 +1,6 @@
 // =====================================
-// Blunder Radar AI v1.1
-// DexScreener API Integration
+// Blunder Radar AI v1.2
+// Enhanced Risk Engine
 // =====================================
 
 
@@ -9,109 +9,28 @@ document.addEventListener(
 ()=>{
 
 
-// Animation
-
-const cards =
-document.querySelectorAll(
-".card, .panel, .feature"
-);
-
-
-cards.forEach(card=>{
-
-card.style.opacity="0";
-
-card.style.transform=
-"translateY(30px)";
-
-card.style.transition=
-"0.6s ease";
-
-});
-
-
-
-const observer =
-new IntersectionObserver(
-(entries)=>{
-
-
-entries.forEach(entry=>{
-
-
-if(entry.isIntersecting){
-
-entry.target.style.opacity="1";
-
-entry.target.style.transform=
-"translateY(0)";
-
-}
-
-
-});
-
-
-},
-{
-threshold:0.1
-}
-);
-
-
-
-cards.forEach(card=>{
-
-observer.observe(card);
-
-});
-
-
-
-
-
-// Token Scanner
-
-
 const button =
-document.getElementById(
-"analyzeBtn"
-);
+document.getElementById("analyzeBtn");
 
 
 const input =
-document.getElementById(
-"tokenInput"
-);
-
+document.getElementById("tokenInput");
 
 
 const result =
-document.getElementById(
-"result"
-);
-
+document.getElementById("result");
 
 
 const riskScore =
-document.getElementById(
-"riskScore"
-);
-
+document.getElementById("riskScore");
 
 
 const riskStatus =
-document.getElementById(
-"riskStatus"
-);
-
+document.getElementById("riskStatus");
 
 
 const aiSummary =
-document.getElementById(
-"aiSummary"
-);
-
+document.getElementById("aiSummary");
 
 
 
@@ -121,18 +40,15 @@ button.addEventListener(
 async()=>{
 
 
-const tokenAddress =
+const address =
 input.value.trim();
 
 
-
-if(!tokenAddress){
-
+if(!address){
 
 alert(
-"Please enter Solana token address"
+"Enter Solana token address first"
 );
-
 
 return;
 
@@ -144,11 +60,11 @@ result.innerHTML =
 
 `
 <h2>
-🔍 Scanning Token...
+🔍 Scanning...
 </h2>
 
 <p>
-Checking DexScreener data...
+Analyzing token market data
 </p>
 `;
 
@@ -160,10 +76,9 @@ try{
 const response =
 await fetch(
 
-`https://api.dexscreener.com/latest/dex/tokens/${tokenAddress}`
+`https://api.dexscreener.com/latest/dex/tokens/${address}`
 
 );
-
 
 
 const data =
@@ -176,11 +91,9 @@ if(
 data.pairs.length===0
 ){
 
-
 throw new Error(
-"Token not found"
+"No token found"
 );
-
 
 }
 
@@ -190,28 +103,33 @@ const pair =
 data.pairs[0];
 
 
-
 const token =
 pair.baseToken;
 
 
-
-const price =
-pair.priceUsd || "N/A";
-
-
 const liquidity =
-pair.liquidity?.usd || "N/A";
+Number(
+pair.liquidity?.usd || 0
+);
 
 
 const volume =
-pair.volume?.h24 || "N/A";
+Number(
+pair.volume?.h24 || 0
+);
 
 
-const fdv =
-pair.fdv || "N/A";
+
+const price =
+pair.priceUsd || "0";
 
 
+const dex =
+pair.dexId || "Unknown";
+
+
+const chain =
+pair.chainId || "Solana";
 
 
 
@@ -224,19 +142,23 @@ ${token.name}
 </h2>
 
 <p>
+⛓ Chain: ${chain}
+</p>
+
+<p>
+🏦 DEX: ${dex}
+</p>
+
+<p>
 💰 Price: $${price}
 </p>
 
 <p>
-💧 Liquidity: $${liquidity}
+💧 Liquidity: $${liquidity.toLocaleString()}
 </p>
 
 <p>
-📊 Volume 24H: $${volume}
-</p>
-
-<p>
-📈 FDV: $${fdv}
+📊 Volume 24H: $${volume.toLocaleString()}
 </p>
 
 `;
@@ -245,33 +167,68 @@ ${token.name}
 
 
 
-// Simple Risk Engine
+// =====================
+// Risk Engine
+// =====================
 
 
-let score = 70;
+let score = 50;
+
+
+let factors=[];
 
 
 
-if(
-Number(liquidity)
->
-100000
-){
+if(liquidity > 100000){
 
-score +=10;
+score +=20;
+
+factors.push(
+"✅ Healthy liquidity"
+);
+
+}
+
+else{
+
+factors.push(
+"⚠️ Low liquidity"
+);
 
 }
 
 
-if(
-Number(volume)
->
-50000
-){
 
-score +=10;
+if(volume > 50000){
+
+score +=15;
+
+factors.push(
+"✅ Active trading volume"
+);
 
 }
+
+else{
+
+factors.push(
+"⚠️ Low trading activity"
+);
+
+}
+
+
+
+if(pair.priceChange?.h24 > 0){
+
+score +=5;
+
+factors.push(
+"✅ Positive price movement"
+);
+
+}
+
 
 
 if(score>100){
@@ -287,30 +244,21 @@ score;
 
 
 
-if(score>=80){
+if(score >=80){
 
 
 riskStatus.innerText =
 "🟢 Low Risk";
 
 
-aiSummary.innerText =
-
-"Liquidity and trading activity look healthy. Continue monitoring market conditions.";
-
-
 }
 
-else if(score>=60){
+else if(score >=60){
 
 
 riskStatus.innerText =
 "🟡 Medium Risk";
 
-
-aiSummary.innerText =
-
-"Token shows moderate activity. Additional research is recommended.";
 
 }
 
@@ -321,31 +269,44 @@ riskStatus.innerText =
 "🔴 High Risk";
 
 
-aiSummary.innerText =
-
-"Token shows potential risk indicators. Proceed carefully.";
-
 }
 
 
 
-}
 
+
+aiSummary.innerHTML =
+
+`
+
+${factors.join("<br>")}
+
+<br><br>
+
+🤖 AI Insight:
+
+Blunder Radar AI detected market activity based on liquidity and volume.
+
+Always verify token ownership, contract permissions, and community reputation before making decisions.
+
+`;
+
+
+
+}
 
 catch(error){
-
 
 
 result.innerHTML =
 
 `
 <h2>
-❌ Analysis Failed
+❌ Scan Failed
 </h2>
 
 <p>
-Token data could not be found.
-Check the Solana address.
+Unable to retrieve token data.
 </p>
 `;
 
@@ -356,18 +317,18 @@ riskScore.innerText =
 
 
 riskStatus.innerText =
-"Waiting scan";
+"Waiting";
 
 
 aiSummary.innerText =
-"Unable to generate analysis.";
+"Analysis unavailable.";
+
 
 }
 
 
 
 });
-
 
 
 });
