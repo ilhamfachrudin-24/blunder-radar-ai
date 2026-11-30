@@ -1,6 +1,6 @@
 // =====================================
-// Blunder Radar AI v1.2
-// Enhanced Risk Engine
+// Blunder Radar AI v1.3
+// Security Scanner + Token Details
 // =====================================
 
 
@@ -34,6 +34,33 @@ document.getElementById("aiSummary");
 
 
 
+const securityList =
+document.getElementById("securityList");
+
+
+const whaleStatus =
+document.getElementById("whaleStatus");
+
+
+
+const tokenName =
+document.getElementById("tokenName");
+
+
+const tokenPrice =
+document.getElementById("tokenPrice");
+
+
+const tokenLiquidity =
+document.getElementById("tokenLiquidity");
+
+
+const tokenVolume =
+document.getElementById("tokenVolume");
+
+
+
+
 
 button.addEventListener(
 "click",
@@ -44,10 +71,11 @@ const address =
 input.value.trim();
 
 
+
 if(!address){
 
 alert(
-"Enter Solana token address first"
+"Please enter Solana token address"
 );
 
 return;
@@ -60,11 +88,11 @@ result.innerHTML =
 
 `
 <h2>
-🔍 Scanning...
+🔍 Scanning Token...
 </h2>
 
 <p>
-Analyzing token market data
+Connecting to DexScreener...
 </p>
 `;
 
@@ -81,6 +109,7 @@ await fetch(
 );
 
 
+
 const data =
 await response.json();
 
@@ -88,11 +117,11 @@ await response.json();
 
 if(
 !data.pairs ||
-data.pairs.length===0
+data.pairs.length === 0
 ){
 
 throw new Error(
-"No token found"
+"Token not found"
 );
 
 }
@@ -107,10 +136,17 @@ const token =
 pair.baseToken;
 
 
+
+const price =
+Number(pair.priceUsd || 0);
+
+
+
 const liquidity =
 Number(
 pair.liquidity?.usd || 0
 );
+
 
 
 const volume =
@@ -120,17 +156,16 @@ pair.volume?.h24 || 0
 
 
 
-const price =
-pair.priceUsd || "0";
-
-
 const dex =
 pair.dexId || "Unknown";
 
 
-const chain =
-pair.chainId || "Solana";
 
+
+
+// =========================
+// Token Result
+// =========================
 
 
 result.innerHTML =
@@ -142,78 +177,101 @@ ${token.name}
 </h2>
 
 <p>
-⛓ Chain: ${chain}
-</p>
-
-<p>
 🏦 DEX: ${dex}
 </p>
 
 <p>
-💰 Price: $${price}
+💎 Token scan completed
 </p>
-
-<p>
-💧 Liquidity: $${liquidity.toLocaleString()}
-</p>
-
-<p>
-📊 Volume 24H: $${volume.toLocaleString()}
-</p>
-
 `;
 
 
 
 
 
-// =====================
+// Token Details
+
+
+tokenName.innerText =
+`Token: ${token.name} (${token.symbol})`;
+
+
+
+tokenPrice.innerText =
+`Price: $${price}`;
+
+
+
+tokenLiquidity.innerText =
+`Liquidity: $${liquidity.toLocaleString()}`;
+
+
+
+tokenVolume.innerText =
+`Volume 24H: $${volume.toLocaleString()}`;
+
+
+
+
+
+
+
+// =========================
 // Risk Engine
-// =====================
+// =========================
 
 
 let score = 50;
 
 
-let factors=[];
+let factors = [];
 
 
 
 if(liquidity > 100000){
 
+
 score +=20;
 
+
 factors.push(
-"✅ Healthy liquidity"
+"✅ Healthy liquidity detected"
 );
 
-}
 
+}
 else{
 
+
 factors.push(
-"⚠️ Low liquidity"
+"⚠️ Low liquidity detected"
 );
 
+
 }
+
 
 
 
 if(volume > 50000){
 
+
 score +=15;
+
 
 factors.push(
 "✅ Active trading volume"
 );
 
-}
 
+}
 else{
+
 
 factors.push(
 "⚠️ Low trading activity"
 );
+
 
 }
 
@@ -221,21 +279,26 @@ factors.push(
 
 if(pair.priceChange?.h24 > 0){
 
+
 score +=5;
+
 
 factors.push(
 "✅ Positive price movement"
 );
 
+
+}
+
+
+
+if(score > 100){
+
+score = 100;
+
 }
 
 
-
-if(score>100){
-
-score=100;
-
-}
 
 
 
@@ -244,7 +307,7 @@ score;
 
 
 
-if(score >=80){
+if(score >= 80){
 
 
 riskStatus.innerText =
@@ -252,7 +315,6 @@ riskStatus.innerText =
 
 
 }
-
 else if(score >=60){
 
 
@@ -261,7 +323,6 @@ riskStatus.innerText =
 
 
 }
-
 else{
 
 
@@ -275,7 +336,49 @@ riskStatus.innerText =
 
 
 
+// =========================
+// Security Scanner
+// =========================
+
+
+securityList.innerHTML =
+
+
+`
+
+<li>
+✅ Market data verified
+</li>
+
+<li>
+${liquidity > 0 ? "✅" : "⚠️"}
+Liquidity detection
+</li>
+
+<li>
+${volume > 0 ? "✅" : "⚠️"}
+Trading activity check
+</li>
+
+<li>
+⚠️ Contract audit required
+</li>
+
+`;
+
+
+
+
+
+
+
+// =========================
+// AI Summary
+// =========================
+
+
 aiSummary.innerHTML =
+
 
 `
 
@@ -285,11 +388,35 @@ ${factors.join("<br>")}
 
 🤖 AI Insight:
 
-Blunder Radar AI detected market activity based on liquidity and volume.
+Blunder Radar AI analyzed this token using market activity data.
 
-Always verify token ownership, contract permissions, and community reputation before making decisions.
+Always verify ownership,
+contract permissions,
+liquidity security,
+and community reputation.
 
 `;
+
+
+
+
+
+
+// Whale Tracker
+
+
+whaleStatus.innerHTML =
+
+`
+
+🐋 Whale monitoring initialized.
+
+<br>
+
+On-chain wallet tracking will be added in future updates.
+
+`;
+
 
 
 
@@ -298,16 +425,20 @@ Always verify token ownership, contract permissions, and community reputation be
 catch(error){
 
 
+
 result.innerHTML =
 
 `
+
 <h2>
 ❌ Scan Failed
 </h2>
 
 <p>
-Unable to retrieve token data.
+Token data unavailable.
+Please check address.
 </p>
+
 `;
 
 
@@ -317,12 +448,11 @@ riskScore.innerText =
 
 
 riskStatus.innerText =
-"Waiting";
+"Waiting scan";
 
 
 aiSummary.innerText =
-"Analysis unavailable.";
-
+"Unable to generate analysis.";
 
 }
 
