@@ -10,7 +10,7 @@ The project combines AI, blockchain data analysis, and Web3 intelligence to help
 
 # 📸 Preview
 
-![Blunder Radar AI Preview](assets/blunder-radar-ai.png)
+![Blunder Radar AI Preview](assets/3C4250AC-5212-4321-A3AA-FD4C61D65B12.png)
 
 ---
 
