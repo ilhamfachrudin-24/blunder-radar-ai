@@ -1,140 +1,221 @@
-# 🧠 Blunder Radar AI
+# 🤖 Blunder Radar AI
 
-## 🚀 AI-Powered Solana Crypto Intelligence Platform
+## 🚀 AI-Powered Solana Intelligence Platform
 
-Blunder Radar AI is an artificial intelligence platform designed to analyze crypto projects, monitor blockchain activity, and provide deeper insights into token risks and market conditions.
-
-The project combines AI, blockchain data analysis, and Web3 intelligence to help users research crypto ecosystems more effectively.
-
----
-
-# 📸 Preview
 
 ![Blunder Radar AI Preview](assets/3C4250AC-5212-4321-A3AA-FD4C61D65B12.png)
+
+
+## 📌 Overview
+
+Blunder Radar AI is an AI-powered Solana intelligence platform designed to help users analyze crypto tokens, evaluate market risks, and understand blockchain data through an intuitive dashboard.
+
+The platform combines Web3 data, API integration, and AI-assisted analysis to create a simple crypto research experience.
+
 
 ---
 
 # ✨ Features
 
-## 🔍 Token Analysis
 
-- AI-assisted token research
-- Crypto project evaluation
-- Market intelligence analysis
-- Risk assessment framework
+## 🔍 Token Scanner
 
+Analyze Solana tokens using blockchain market data.
 
-## 🛡 Security & Risk Detection
+Features:
 
-- Token risk monitoring concept
-- Blockchain behavior analysis
-- Security awareness tools
-- Potential threat identification
+- Token information lookup
+- Price analysis
+- Liquidity monitoring
+- Trading volume analysis
+- Market activity overview
 
 
-## 🐋 Market Intelligence
+---
 
-- Whale activity analysis concept
-- Market trend observation
+
+## 🛡 AI Risk Analysis
+
+Evaluate token conditions using a risk scoring framework.
+
+Includes:
+
+- Liquidity assessment
+- Trading activity evaluation
+- Market condition analysis
+- Risk level indicator
+
+
+---
+
+
+## 🔒 Security Scanner
+
+Security awareness dashboard for crypto research.
+
+Checks:
+
+- Liquidity availability
+- Trading activity
+- Token data verification
+- Security considerations
+
+
+---
+
+
+## 🐋 Whale Tracker
+
+Framework for future wallet intelligence features.
+
+Planned capabilities:
+
+- Large wallet monitoring
+- Smart money tracking
+- On-chain activity analysis
+
+
+---
+
+
+## 📈 Market Intelligence
+
+Provides crypto market insights through:
+
 - Solana ecosystem research
-- Crypto data insights
-
-
-## 🤖 AI Assistant
-
-- AI-powered crypto research
-- Data interpretation assistance
-- Intelligent analysis workflow
+- Market data integration
+- Token analysis workflow
 
 
 ---
 
-# 🧠 Core Concepts
 
-Blunder Radar AI explores:
+# 🧠 How It Works
 
-- Artificial Intelligence
-- Solana Blockchain
-- Web3 Intelligence
-- Crypto Research
-- DeFi Analytics
-- Blockchain Data Analysis
-
+User Input
+↓
+Solana Token Address
+↓
+Blockchain Market Data API
+↓
+Risk Analysis Engine
+↓
+AI Insight Dashboard
 
 ---
+
 
 # 🛠 Technology Stack
+
+
+## Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+
+
+## API Integration
+
+- DexScreener API
+- CoinGecko API
+
 
 ## Blockchain
 
 - Solana Ecosystem
-- Web3 Technology
-- DeFi Concepts
+- Web3 Data Analysis
 
 
-## Development
+## Development Tools
 
-- JavaScript
-- TypeScript
-- Python
 - GitHub
-
-
-## AI
-
-- AI Models
-- Prompt Engineering
 - AI-Assisted Development
 
 
 ---
 
-# 📂 Project Vision
 
-Blunder Radar AI aims to become an intelligent crypto research assistant by combining blockchain data, artificial intelligence, and automation.
-
-The vision is to help users understand crypto assets, evaluate risks, and make better research decisions.
-
----
-
-# 🗺 Roadmap
-
-## Version 1.0
-
-✅ Repository foundation  
-✅ Project concept  
-✅ Documentation  
+# 📸 Preview
 
 
-## Future Development
+Dashboard preview:
 
-- Real-time Solana data integration
-- AI risk scoring system
-- Token scanner
-- Wallet intelligence
-- Security dashboard
-- AI research assistant
+
+![Blunder Radar AI Preview](assets/3C4250AC-5212-4321-A3AA-FD4C61D65B12.png)
 
 
 ---
 
-# 👨‍💻 Creator
 
-**Ilham Fachrudin**
+# 🚀 Installation
+
+
+Clone repository:
+
+
+```bash
+git clone https://github.com/ilhamfachrudin-24/blunder-radar-ai.git
+
+```
+open: 
+index.html
+
+No backend required.
+
+🗺 Roadmap
+
+Version 1.0
+
+✅ Dashboard UI
+
+✅ Token Scanner
+
+✅ Risk Score System
+
+✅ AI Analysis
+
+✅ Security Scanner
+
+✅ Market Data Integration
+
+Version 2.0
+
+* Advanced wallet intelligence
+* Whale tracking
+* Smart money detection
+* Token comparison
+
+Version 3.0
+
+* AI Crypto Assistant
+* Portfolio analysis
+* Multi-chain intelligence
+
+⸻
+
+📊 Project Status
+
+🟢 Active Development
+
+Blunder Radar AI is continuously improving as an AI + Web3 research platform.
+
+⸻
+
+👨‍💻 Creator
+
+Ilham Fachrudin
 
 AI Content Creator | Copywriter | Web3 Builder | AI Automation Enthusiast
 
-
-## Portfolio
+Portfolio
 
 https://ilhamfachrudin-24.github.io
 
-
-## GitHub
+GitHub
 
 https://github.com/ilhamfachrudin-24
 
+⸻
 
----
-
-⭐ Building the future of AI-powered Web3 intelligence.
+⭐ Building AI-powered intelligence tools for the Web3 ecosystem.
