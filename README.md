@@ -142,7 +142,7 @@ AI Insight Dashboard
 Dashboard preview:
 
 
-![Blunder Radar AI Preview](assets/3C4250AC-5212-4321-A3AA-FD4C61D65B12.png)
+
 
 
 ---
