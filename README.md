@@ -5,6 +5,12 @@
 
 ![Blunder Radar AI Preview](assets/3C4250AC-5212-4321-A3AA-FD4C61D65B12.png)
 
+## 🌐 Live Demo
+
+Try Blunder Radar AI:
+
+https://ilhamfachrudin-24.github.io/blunder-radar-ai/
+
 
 ## 📌 Overview
 
