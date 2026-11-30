@@ -2,6 +2,9 @@
 
 ## 🚀 AI-Powered Solana Intelligence Platform
 
+![GitHub Release](https://img.shields.io/github/v/release/ilhamfachrudin-24/blunder-radar-ai)
+![GitHub License](https://img.shields.io/github/license/ilhamfachrudin-24/blunder-radar-ai)
+![GitHub Pages](https://img.shields.io/badge/demo-live-success)
 
 ![Blunder Radar AI Preview](assets/3C4250AC-5212-4321-A3AA-FD4C61D65B12.png)
 
